@@ -6,7 +6,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZb5j9O-3VHfIflA021
 
 const PORTRAIT_IMAGE_SRC = "Ak.jpeg";
 let PORTRAIT_COLOR_STYLE = "mintCyan";
-
+ 
 const ENABLE_EXACT_GPS = true;
 const UNLOCK_DATE_IST = "2026-12-31T00:00:00+05:30";
 const AUTO_OPEN_DURATION_MS = 60 * 1000;
