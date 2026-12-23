@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Happy Birthday</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://emojidb.org/smile-emojis?utm_source=user_search" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aladin&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Amita:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Courgette&family=Itim&family=Lily+Script+One&family=Merienda:wght@400;700&family=Niconne&family=Nunito:wght@400;600;700&family=Petemoss&family=Playball&family=Poppins:wght@400;500;600;700&family=Righteous&family=Rouge+Script&family=Satisfy&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap"rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter&family=Island+Moments&family=Italiana&family=Italianno&family=Itim&family=Jim+Nightshade&family=Josefin+Sans&family=Jost&family=Judson&family=Julee&family=Just+Another+Hand&family=Just+Me+Again+Down+Here&family=Kalam&family=Kameron&family=Kanit&family=Karla&family=Karma&family=Kaushan+Script&family=Kavivanar&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather&family=Milonga&family=Mirza&family=Modak&family=Modern+Antiqua&family=Monoton&family=Monsieur+La+Doulaise&family=MonteCarlo&family=Montez&family=Montserrat&family=Moon+Dance&family=Mr+De+Haviland&family=Mrs+Saint+Delafield&family=Mrs+Sheppards&family=Ms+Madi&family=Mulish&family=My+Soul&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Neucha&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Alice&family=Anek+Kannada&family=Baloo+Tamma+2&family=Benne&family=Hind+Mysuru&family=Hubballi&family=Noto+Sans+Kannada&family=Noto+Serif+Kannada&family=Padyakke+Expanded+One&family=Tiro+Kannada&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen" class="lock-screen">
+    <main class="plum-stage">
+      <div class="bokeh b1"></div>
+      <div class="bokeh b2"></div>
+      <div class="bokeh b3"></div>
+
+      <div class="unlock-flash-ring" id="unlockFlashRing"></div>
+      <div class="sparkle-layer" id="unlockSparkleLayer"></div>
+
+      <section class="lock-container" id="lockContainer">
+        <div class="gift-icon-3d">
+          <div class="bow-3d"></div>
+          <div class="lid-row-3d">
+            <span class="lid-half-3d left"></span>
+            <span class="lid-half-3d right"></span>
+          </div>
+          <div class="box-row-3d">
+            <span class="box-half-3d left"></span>
+            <span class="box-half-3d right"></span>
+          </div>
+        </div>
+
+        <h1 class="title" id="lockTitle">A surprise is waiting</h1>
+        <p class="subtitle" id="lockSubtitle">Enter the PIN</p>
+        <p class="lock-tagline" id="lockTagline">Made for December's brightest chapter </p>
+
+        <div id="countdownBox" class="countdown-box hidden">
+          <div class="countdown-grid">
+            <div class="cd-unit"><span id="cdDays">00</span><small>DAYS</small></div>
+            <div class="cd-unit"><span id="cdHours">00</span><small>HRS</small></div>
+            <div class="cd-unit"><span id="cdMins">00</span><small>MIN</small></div>
+            <div class="cd-unit"><span id="cdSecs">00</span><small>SEC</small></div>
+          </div>
+          <p class="cd-note">Please wait unlocks automatically at 12'o clock ✨</p>
+        </div>
+
+        <div id="pinEntryGroup" class="pin-entry-group">
+          <input
+            id="pinField"
+            class="pin-box"
+            type="password"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="••••"
+            autocomplete="off"
+          />
+          <p id="errorMsg" class="error-msg" aria-live="polite"></p>
+          <button type="button" id="unlockButton" class="unlock-pill">Unlock</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BACKGROUND STARS & TOP PROGRESS -->
+  <div id="stars"></div>
+  <div class="progress" id="progress"></div>
+  <div class="counter" id="counter">01 / 05</div>
+
+  <!-- PAGE 1 -->
+  <section class="scene" id="page1">
+    <div class="content">
+      <span class="big-emoji">🥳</span>
+      <div class="eyebrow">A little surprise</div>
+      <h1>Heyy Dear!!</h1>
+      <p>
+        Today is not just an ordinary day<br>
+        It’s Birthday of my favourite child,
+        who is truly special to me. <br>You are a beautiful 
+        chapter in my story, and a <br> forever blessing in my 
+        life.. 🌸
+      </p>
+      <div class="actions">
+        <button type="button" class="btn" onclick="goTo(2)">Begin the Surprise ✨</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="scene" id="page2">
+    <div class="content">
+      <span class="big-emoji">🧸</span>
+      <div class="gold-name">Oyee Childuu</div>
+      <h1>Happiest Birthday<br>My December Girl</h1>
+      <div class="eyebrow">sweetheart ♥️</div>
+      <p>
+        May your journey filled with endless opportunities,
+        beautiful memories, unexpected happiness and countless
+        reasons to smile ☺️. You're not just my sister you're a
+        precious part of my happiness. Your smile never fade's and your
+        dreams always find their way to reality...
+      </p>
+      <div class="heartline">ﮩ٨ـﮩﮩ٨ـ♡ﮩ٨ـﮩﮩ٨ـ</div>
+      <div class="actions">
+        <button type="button" class="btn" onclick="goTo(3)">There's more for you →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="scene" id="page3">
+    <canvas id="fwCanvas"></canvas>
+
+    <div class="content page3-content">
+      <header class="page3-header">
+        <div class="eyebrow">A gift from the heart</div>
+        <h2>Something Special, Just For You</h2>
+        <div class="eyebrow">Pop all 5 balloons 🎈</div>
+      </header>
+
+      <div class="balloons-line" id="balloonsLine">
+        <div class="balloon-wrap" style="--rise-delay: 0s;">
+          <button type="button" class="kawaii-balloon b-pink" data-color="#ff5c8a" aria-label="Pop balloon 1">
+            <span class="glint"></span>
+            <span class="face">• ◡ •</span>
+            <span class="string"></span>
+          </button>
+        </div>
+        <div class="balloon-wrap" style="--rise-delay: 0.08s;">
+          <button type="button" class="kawaii-balloon b-peach" data-color="#ff8fab" aria-label="Pop balloon 2">
+            <span class="glint"></span>
+            <span class="face">• ◡ •</span>
+            <span class="string"></span>
+          </button>
+        </div>
+        <div class="balloon-wrap" style="--rise-delay: 0.16s;">
+          <button type="button" class="kawaii-balloon b-gold" data-color="#ffd166" aria-label="Pop balloon 3">
+            <span class="glint"></span>
+            <span class="face">• ◡ •</span>
+            <span class="string"></span>
+          </button>
+        </div>
+        <div class="balloon-wrap" style="--rise-delay: 0.24s;">
+          <button type="button" class="kawaii-balloon b-coral" data-color="#ff4d7d" aria-label="Pop balloon 4">
+            <span class="glint"></span>
+            <span class="face">• ◡ •</span>
+            <span class="string"></span>
+          </button>
+        </div>
+        <div class="balloon-wrap" style="--rise-delay: 0.32s;">
+          <button type="button" class="kawaii-balloon b-lilac" data-color="#c77dff" aria-label="Pop balloon 5">
+            <span class="glint"></span>
+            <span class="face">• ◡ •</span>
+            <span class="string"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reasons-stack" id="reasonsStack"></div>
+
+      <div class="actions page3-actions hidden" id="page3Actions">
+        <button type="button" id="soulfulNextBtn" class="btn" onclick="goTo(4)">Special Memory ✨ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="scene" id="page4">
+    <canvas id="inkCanvas"></canvas>
+    <div class="ink-vignette" aria-hidden="true"></div>
+
+    <div id="inkStatusNote" class="ink-status-note">
+      Image could not load automatically. Check PORTRAIT_IMAGE_SRC in index.js
+    </div>
+
+    <div class="ink-controls hidden" id="inkControls" style="display: none;">
+      <button type="button" class="ink-ctrl-btn hidden" id="inkReplayBtn">Replay ↺</button>
+      <button type="button" class="ink-ctrl-btn primary hidden" id="inkNextBtn" onclick="goTo(5)">
+        Soulful next page 𖹭
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section id="finalScene">
+    <div class="page5-scroll-track" aria-hidden="true">
+      <div class="page5-scroll-thumb" id="page5ScrollThumb"></div>
+    </div>
+
+    <div class="final-hero sec">
+      <div class="final-inner">
+        <span class="big-emoji">🌙</span>
+        <div class="eyebrow">The final chapter · From my heart</div>
+        <h1>To My Love</h1>
+        <p>
+          This last part is a little letter for you.<br>
+          Take your time and scroll slowly. 💞
+        </p>
+        <div class="scrollcue" onclick="scrollToLetter()">Scroll</div>
+      </div>
+    </div>
+
+    <div class="final-letter sec" id="finalLetterSection">
+      <div class="glass letter-card">
+        <div class="reader-toolbar" aria-label="Reading comfort controls">
+          <button type="button" class="reader-pill" onclick="adjustLetterFont(-1)">A-</button>
+          <button type="button" class="reader-pill" onclick="adjustLetterFont(1)">A+</button>
+         
+        </div>
+
+        <div class="eyebrow rv" style="--d: 0s;">A letter for you</div>
+        <h2 class="rv" style="--d: 0.12s;"><b>
+          Dear My Love,
+        </b></h2>
+
+        <div class="letter" id="letterBody">
+          <p class="rv" style="--d: 0.22s;">
+            Nann lifegi entry aagi eddast dina bright & happy aagi ettiddi 🫂 ee short time dag ennu tanka yaru torsde ero ninn Love, care, ast chennagi understand madkonddiddi & as a Mother aagi treat madiddak Thank you so much... 💕 and You mean the world to me and always you are myyy favourite chapter & favourite person in my life no one can replace that.
+          </p>
+          <p class="rv" style="--d: 0.34s;">
+            Last time bandag happy aagi adi anta madedni aadra avag na band ninn happiness ella kittkonda ait annastaite, so sorry.. Eno last barbekaadra aa ninn smileyy 😊 face nodii mansiige baal kushii ait.. Akka cl madi ni bandii anta helidag avag ennond 10 min alle erbekagittla antaa ansit 😔...  But still one question ennu tanka kadataite, aamele ni response madade erod nodii annsit, Enna aadru hontanla anno reasonk anta !😢<br> Ada enadru aagvat ninn face myal smile  annod eddran est chand kaanatii 🥰
+          </p>
+          <p class="rv" style="--d: 0.45s;">
+            Jeevandag evn jote matadbard anta decide madidra hel, Nann mukh nodaku esta ell andra adnu hel,
+            Ni eldaa nann life happy aagi aitii, band adnu kitkobyad anno intension edra hel 🥹. Eddag ninn mansige esta aagu hang erlill evag aadru ertana... Aadru  nii advance enar ond maat andidde andr est ella aagatirlill.. Ellanu nann mund helkorati anta nann mans full satisfy aagi ett, Adn nodid myal avtt jeerna madko ast patience erlill, Sudden aagi matadinee... Erlii ada enar aagvat bid, Enn mund ninn personal lifegii yavttu entry aagangill, you have your own choice...
+          </p>
+          <p class="rv" style="--d: 0.46s;">
+            Ning naa andrana tali nuuv anta gott aadru eda ond sala. Ning msg ge Reply alla sorry nodaku mans ell anta gott aadru en madlii. Est control madidru ninn bitt erak aagvat. Esta dina eldee erod evag yak anta annsbahud aadra evag naa en helidru understand madko stage dag nii ell, Na ena helidru eva Drama madatan antana annisud ning 
+            <br><br>
+            Ninn yavtt alsidan avaginda elli tanka happiness annud kalkond bittan, Ning annasbahud Ninn happiness saluvagii ega nang erod kalkolii en antaa, erlii Astakku nang yav right anta ninn time, love kodanta kelali.. Ella na madkondidd, Ninag restriction hakak na yar..
+          </p>
+          <p class="rv" style="--d: 0.47s;">
+            Last time andiddeddi gottu yavdo athlete tann Love saluvagii Spain Queen n reject madidd anta, Avag kelidde gottu nii nann nadu daaridag bitt hogangilla antaa. Avttu heline evagu heltan, ning Hurt madirbahud, but ninn yavattu bitt kodangill always have a favorite permanent place in my heart. As a supporter aagi yavaglu ertan, ning yavag yaruu ell anta annastaite just ond msg & any problem I am always there for you 💝...
+          </p>
+          <p class="rv" style="--d: 0.48s;">
+            Ninn myal ero love just 2 dinad alla ninn alle bitt bidak athva martha bidak, opkondru  ell andru still love you Moree than my Mother 💝. Ninn jote matadullud erak aagvatoo, ning heng artha madaslii anta tilivaat, le ning en anta helaloo, est oddadatan anta ada nanga gott ond sala matadoo 😭 please, ning yav problem kodangill, Enn mund yavatuu ning enu kelangill Sorry 🙇🏻, daily barii ninn DP n nodud aagetii adn bitra I have no option... Ninn kaal billud ond baaki uladaite adu aase edra hel band madtan🥹... Naa adan annud martiino athva hang act madatino ondu tilivat but Wait for you until my Death.. Miss baal madkoratan 😢.. Ning msg madbard anta est control madidru aagvat matt elli adnu block haaktino en anta madill... <br> Ning andidd mansige baal hattaite, avag sudden decision tugond mansige bandang matadaine sorry, Baal Hurt madidan anta gott, kelak nang nachike barataitee aadru erli kelatan, Ond sala sadhya aadra <i>Kshamisidan</i> anta hel 🙏
+          </p>
+          
+          <p class="rv" style="--d: 0.49s;">
+            Nii nanna jeevandag yavaglu khushiyagirbek☺️. Naa ninna jothe irtano bidtano, ninna life purti nii successful aagirabek. Opkotan, nanninda ninag baal andr baal nova aagaite anta. Adakkella sorry. Naa bek anta yaavdnu maadilla. Aadru naa elda nee ninna jeevnadag khushiyagi ertii annodaadra, aa devara hattra naa evagluu bedkotan—aa devr ninna jeevandinda nann naalin kalisibidli.
+          </p>
+          
+          <p class="rv" style="--d: 0.50s;">
+            Nee torisiro aa preeti, aa kaalaji nanna jeevandag nanag yaru torsak aagalla. Naanu asta, ninna preeti maadidast yarnu preeti madak aaglla.  Nii kushiyagirbek & yvglu safe aagirbek. Once again love you kanoo ❤️
+          </p>
+          
+          <p class="rv" style="--d: 0.50s;">
+            <b>ಮರೆತುಬಿಟ್ಟೆ ಅಂತ ಸುಲಭವಾಗಿ ಹೇಳಬಹುದು ಆದರೆ ... !!<br>
+            ಮನಸ್ಸಿಗೆ ಸುಳ್ಳು ಹೇಳೋಕೆ ಆಗಲ್ಲ, <br>
+            ನೆನಪುಗಳನ್ನ ಅಳಿಸೋಕೆ ಆಗಲ್ಲ, <br>
+            ಅವರ ಹೆಸರು ಕೇಳಿದ್ರೆ ಎದೆ ನಡುಗೋದು ನಿಲ್ಲಲ್ಲ, <br>
+            ರಾತ್ರಿ ಕನಸಲ್ಲಿ ಅವರು ಬರೋದು ತಪ್ಪಲ್ಲ, <br>
+            ಮರೆತುಬಿಟ್ಟೆ ಅಂದ್ರೂ ಪ್ರೀತಿ ಮಾತ್ರ ಸಾಯಲ್ಲ, <br>
+            ನಿಜವಾಗ್ಯೂ ಮರೆತಿದ್ರೆ ಈ ನೋವು ಯಾಕಿರ್ತಿತ್ತು?? </b>
+          </p>
+          
+          <p class="rv" style="--d: 0.50s;">
+            <b> ಹೇಗೆ ದ್ವೇಷಿಸಲಿ ನಾ ನಿನ್ನ ... ??<br>
+            ಮನದಲ್ಲಿ ಆರಾಧಿಸಿದ ದೇವರ ಮೂರ್ತಿ ನೀನು... <br>
+            ಕನ್ನಡಿ ಎದುರಲ್ಲೂ ಕಿರು ನಗೆ ಮೂಡಿಸಿದ ನೆನಪು ನೀನು... <br>
+            ನೀನು ಏನೆಂದರು ನಿನ್ನನ್ನೇ ನೆನೆಯುವ ಜೀವ ನಾನು... <br>
+            ನೀನು ಕಲ್ಲಾದರೂ ನಿನ್ನನ್ನೇ ಪೂಜಿಸುವ ಭಕ್ತ ನಾನು...<br>
+            ನೀನು ಮುಳ್ಳಾದರೂ ನಿನ್ನನ್ನೇ ಮುಟ್ಟುವ ಹೂವು ನಾನು... <br>
+            ನೀನು ದೂರಾದರೂ ನನ್ನ ಉಸಿರಲ್ಲೇ ಉಳಿದವಳು ನೀನು... <br>
+            ನೀನೇ ಹೇಳು ಹೇಗೆ ದ್ವೇಷಿಸಲಿ ನಾ ನಿನ್ನ... 😢?? </b>
+          </p>
+          
+          <p class="rv" style="--d: 0.50s;">
+            <b> ನನ್ನ ಬಿಟ್ಟು ನೀ ಖುಷಿಯಾಗಿರುವುದಾದರೆ ... !! <br>
+            ಅದೇ ಖುಷಿ ನನಗೆ ಸಾವಿರ ಜನ್ಮದ ವರ, <br>
+            ನನ್ನ ಪ್ರೀತಿ ನಿನಗೆ ಬೇಡವಾಗುವುದಾದರೆ, <br>
+            ನಿನ್ನ ದ್ವೇಷದಲ್ಲೂ ನಾನು ಪ್ರೀತಿಯನ್ನೇ ಹುಡುಕುವೆ, <br>
+            ನನ್ನ ಹೆಸರೇ ನಿನಗೆ ಭಾರವಾಗುವುದಾದರೆ, <br>
+            ನನ್ನನ್ನೇ ನಾನು ನಿನ್ನ ಕಥೆಯಿಂದ ಅಳಿಸಿಬಿಡುವೆ..... </b>
+          </p>
+          
+          <p class="rv" style="--d: 0.50s;">
+            B'day Celebration hang madbek hing madbek anta baal kanas kaanidnii but,  naa andrana hesitation ning, bandru ond barlill andru ond en tilkotii tilko. Byad anta already strong aagi fix aagide annastaite, band myal matt banda eva anta anskollud byad 🥹... Nodtan bandra banni... Nang evaglu ninn kalkobard anta aase aitii,  erlii bid Namm manyavrige byad aagidan and myal ning en annalii.. 🥲
+          </p>
+             <p class="rv" style="--d: 0.50s;">
+              Thank you for everything.. for teaching me what love feels like, and what pain feels like too. I hope my distance brings you peace. Our future plans failed, but I tried.. I really tried. My chapter ends here, yet i still wish for your happiest days. Your absence hurts more than your presence ever did, but I'll survive it. I'll learn to live with the silence you left. <br> Baal en aase ell, just yvg aadru msg madidra Aram adi ello asta keltan avag aadru maad, jastii en kelkoratill.. 😟 Nod en madtiii As your wish❤‍🩹
+             </p>
+          
+          
+          <p class="rv" style="--d: 0.50s;">
+            <b> ಮನಸಲ್ಲಿ ನೀನಿದ್ದರೆ ಮರೆಯಬಹುದಿತ್ತು,ಆದರೆ...!!<br>
+          ನನ್ನೋಳಗೆ ಬೆರೆತು ಹೋದ ನಿನ್ನನ್ನ ನಾನು ಹೇಗೆ ಮರೆಯಲಿ ಹೇಳು...??
+          </p>
+            
+            <p class="rv" style="--d: 0.50s;">
+            <b> ಮತ್ತೊಮ್ಮೆ ಭೇಟಿಯಾದರೆ ನೀನು...!! <br>
+            ಅದೇ ಹಳೆಯ ನಗುವನ್ನೇ ತರಬೇಕು, <br>
+            ಮಾತು ಸಿಗದೇ ಹೋದರೂ ಪರವಾಗಿಲ್ಲ, <br>
+            ನಿನ್ನ ಕಣ್ಣಲ್ಲೇ ಎಲ್ಲ ಹೇಳಬೇಕು.. <br>
+            
+            <br>
+            <b> ఎందిగూ బదలాగద భావನೇ ನೀను..</b> 🫶
+          </p>
+        </div>
+
+        <div class="signature rv" style="--d: 0.7s;">
+          with lots of Love ❤️</div>
+      </div>
+    </div>
+
+    <div class="final-end sec" id="finalEndSection">
+      <div class="rv" id="finalEndInner">
+        <span class="big-emoji">🦋</span>
+        <p class="font06">Once again Happiest Birthday!🥳<br>
+          uushhh!!
+          <span> I am extremely Sorry 🙇🏻</span>
+        </p>
+        <p>May God bless your life with endless happiness, 
+          love, peace, Good health and everything you deserve..
+        </p>
+        <p>And finally Take care your self & also that little one 
+          and be safe everyday don't pressure yourself too much 
+          okay 😇</p>
+        <h4>Thank you & Love you sooo much Tangiii<br>
+          Missss you, Take Care...</h4>
+        <div class="heartline">💝 🫂 🧿</div>
+        <h5 class="rv" style="--d: 0.50s;">
+          <i><small> ಇಂತಿ ನಿನ್ನ ಪ್ರೀತಿಯ </small></i>
+          <br>Anna...💑🏻</h5>
+        <div class="actions">
+          <button type="button" class="btn" onclick="startQuestions()">Answer a Few Questions 💌</button>
+          <button type="button" class="btn" onclick="celebrate()">Celebrate one more time 🎉</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS & FEEDBACK -->
+  <section class="question-section" id="questionSection">
+    <div class="question-card">
+      <div id="questionPage1" class="question-screen active">
+        <p class="question-label">QUESTION 1 OF 5</p>
+        <div class="question-progress"><div class="question-progress-fill" style="width: 20%;"></div></div>
+        <h2 class="question-title">Did this little birthday 
+          surprise make you smile? 🥰</h2>
+        <div class="answer-buttons">
+          <button type="button" class="answer-btn yes" data-choice="Yes" onclick="selectAnswer(1, 'Yes')"> Yes ☺️</button>
+          <button type="button" class="answer-btn no" data-choice="No" onclick="selectAnswer(1, 'No')"> No 😢</button>
+        </div>
+        <p class="q-hint" id="qHint1"></p>
+        <div class="q-nav">
+          <button type="button" class="nav-btn back" onclick="prevQuestion(1)">← Back</button>
+          <button type="button" class="nav-btn next" onclick="nextQuestion(1)">Next →</button>
+        </div>
+      </div>
+
+      <div id="questionPage2" class="question-screen">
+        <p class="question-label">QUESTION 2 OF 5</p>
+        <div class="question-progress"><div class="question-progress-fill" style="width: 40%;"></div></div>
+        <h2 class="question-title">Would you like to bring back the happiness, once we shared?🫣</h2>
+        <div class="answer-buttons">
+          <button type="button" class="answer-btn yes" data-choice="Yes" onclick="selectAnswer(2, 'Yes')"> Yes ☺️</button>
+          <button type="button" class="answer-btn no" data-choice="No" onclick="selectAnswer(2, 'No')"> No 😢</button>
+        </div>
+        <p class="q-hint" id="qHint2"></p>
+        <div class="q-nav">
+          <button type="button" class="nav-btn back" onclick="prevQuestion(2)">← Back</button>
+          <button type="button" class="nav-btn next" onclick="nextQuestion(2)">Next →</button>
+        </div>
+      </div>
+
+      <div id="questionPage3" class="question-screen">
+        <p class="question-label">QUESTION 3 OF 5</p>
+        <div class="question-progress"><div class="question-progress-fill" style="width: 60%;"></div></div>
+        <h2 class="question-title">Can we become each other's comfort instead of becoming strangers? 👫</h2>
+        <div class="answer-buttons">
+          <button type="button" class="answer-btn yes" data-choice="Yes" onclick="selectAnswer(3, 'Yes')"> Yes 😊</button>
+          <button type="button" class="answer-btn no" data-choice="No" onclick="selectAnswer(3, 'No')"> No 😢</button>
+        </div>
+        <p class="q-hint" id="qHint3"></p>
+        <div class="q-nav">
+          <button type="button" class="nav-btn back" onclick="prevQuestion(3)">← Back</button>
+          <button type="button" class="nav-btn next" onclick="nextQuestion(3)">Next →</button>
+        </div>
+      </div>
+
+      <div id="questionPage4" class="question-screen">
+        <p class="question-label">QUESTION 4 OF 5</p>
+        <div class="question-progress"><div class="question-progress-fill" style="width: 80%;"></div></div>
+        <h2 class="question-title">Can you leave my old misunderstandings behind and make new memories?😔</h2>
+        <div class="answer-buttons">
+          <button type="button" class="answer-btn yes" data-choice="Yes" onclick="selectAnswer(4, 'Yes')"> Yes ☺️</button>
+          <button type="button" class="answer-btn no" data-choice="No" onclick="selectAnswer(4, 'No')"> No 😢</button>
+        </div>
+        <p class="q-hint" id="qHint4"></p>
+        <div class="q-nav">
+          <button type="button" class="nav-btn back" onclick="prevQuestion(4)">← Back</button>
+          <button type="button" class="nav-btn next" onclick="nextQuestion(4)">Next →</button>
+        </div>
+      </div>
+
+      <div id="questionPage5" class="question-screen">
+        <p class="question-label">QUESTION 5 OF 5</p>
+        <div class="question-progress"><div class="question-progress-fill" style="width: 100%;"></div></div>
+        <h2 class="question-title">Can we start again, not as perfect siblings, but as two people who never want to lose their bond? 🫠</h2>
+        <div class="answer-buttons">
+          <button type="button" class="answer-btn yes" data-choice="Yes" onclick="selectAnswer(5, 'Yes')"> Yes ☺️</button>
+          <button type="button" class="answer-btn no" data-choice="No" onclick="selectAnswer(5, 'No')"> No 😢</button>
+        </div>
+        <p class="q-hint" id="qHint5"></p>
+        <div class="q-nav">
+          <button type="button" class="nav-btn back" onclick="prevQuestion(5)">← Back</button>
+          <button type="button" class="nav-btn next" onclick="nextQuestion(5)">Next →</button>
+        </div>
+      </div>
+
+      <div id="feedbackScreen" class="question-screen">
+        <p class="question-label">ONE LAST THING</p>
+        <h2 class="question-title">Tell me what you think!</h2>
+
+        <textarea
+          id="visitorFeedback"
+          class="feedback-input feedback-textarea"
+          placeholder="Eda last Ninn mansige ansid ella helibid, na nxt time ning responce madoo anta yavattu kelkodill... Ninagu nannindra sakagetii, Mund ni matadtio ello gottill so eda last, En annastaite adn ella hel, clearity kott hog Ennnommi na ninn nodaku 10 sala think madbek hanga enadru strong aagi heli hog, avag aadru manas gatti madkorak try madtan, hing andal laa antaa... Sorry🙇🏼 "
+        ></textarea>
+
+        <div class="q-nav feedback-nav">
+          <button type="button" class="nav-btn back" onclick="backToLastQuestion()">← Back</button>
+          <button type="button" class="answer-btn yes" id="submitButton" onclick="submitAnswers()">Send Message 📨</button>
+        </div>
+        <p id="submitStatus"></p>
+      </div>
+
+      <div id="thankYouScreen" class="question-screen">
+        <h2 class="question-title">Thank You! dr 🫂</h2>
+        <p>Your answer's made this little surprise<br>even more        
+          Special,</p>
+        <h6>Miss U so Much muddu Tc<br>Keep Smiling🤗 swthrt</h6>
+        <div id="dynamicBonusNote" class="bonus-note-box"></div>
+
+        <div class="thankyou-extras">
+          <button type="button" class="keepsake-btn" id="downloadCardBtn" onclick="downloadKeepsakeCard()">
+            Save Birthday Card 📥
+          </button>
+          <button type="button" class="whatsapp-btn hidden" id="whatsappReplyBtn" onclick="openWhatsAppReply()">
+            Message 💭
+          </button>
+        </div>
+
+        <div class="q-nav thankyou-nav">
+          <button type="button" class="btn replay-final-btn" onclick="restart()">Replay the surprise ↺</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="autoLockBanner" class="auto-lock-banner hidden" aria-live="polite">
+    Locks in 1 min · <span id="autoLockSecs">60</span>s
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
